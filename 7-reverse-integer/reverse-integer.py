@@ -1,19 +1,6 @@
 class Solution(object):
     def reverse(self, x):
         #-2,147,483,648         2,147,483,647
-        # negative = False
-        # if x < 0:
-        #     negative = True
-        #     x = -x
-        # s = str(x)
-        # s = s[::-1]
-        # num = int(s)
-        # if negative:
-        #     num = -num
-        # if num < -2147483648 or num > 2147483647:
-        #     return 0
-        
-        # return num
 
         INT_MAX = 2147483647
         negative = x < 0
