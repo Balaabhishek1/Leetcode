@@ -1,20 +1,17 @@
 class Solution(object):
     def isHappy(self, n):
-        
-        seen = []
-        
-        while n!= 1:
-            sos= 0
-            temp= n
-            while temp > 0:
-                dig = temp%10
+        def getNextNumber(n):
+            sos = 0
+            while n > 0:
+                dig = n%10
                 sos += dig * dig
-                temp //= 10
-            n= sos
-            if n in seen:
-                return False
-            seen.append(n)
+                n //= 10
+            return sos
+        slow = n
+        fast = getNextNumber(n)
 
-        return True
+        while fast != 1 and slow != fast:
+            slow = getNextNumber(slow)
+            fast = getNextNumber(getNextNumber(fast))
 
-        
+        return fast == 1
