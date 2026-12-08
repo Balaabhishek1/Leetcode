@@ -1,9 +1,13 @@
 class Solution(object):
-    def fib(self, n):
+    def fib(self, n,memo={}):
         if n==0:
             return 0
-        elif n==1:
+        if n==1:
             return 1
-        else:
-            return self.fib(n-1)+self.fib(n-2)
+        if n in memo:
+            return memo[n]
+
+
+        memo[n] = self.fib(n-1)+self.fib(n-2)
         
+        return memo[n]
